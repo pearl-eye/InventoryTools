@@ -2,7 +2,7 @@
 
 ## 简介
 
-Allagan Tools 的国服汉化分支。原插件由 [Critical_Impact](https://github.com/Critical-Impact/InventoryTools) 开发；本分支由 [pearl-eye](https://github.com/pearl-eye) 维护中文界面与国服适配。
+Allagan Tools 的国服汉化分支。原插件由 [Critical_Impact](https://github.com/Critical-Impact/InventoryTools) 开发；本分支由 [pearleye](https://github.com/pearl-eye) 维护中文界面与国服适配。
 
 ## 安装方式
 

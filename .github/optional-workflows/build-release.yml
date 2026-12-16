@@ -92,16 +92,16 @@ jobs:
           $ErrorActionPreference = 'Stop'
           $manifest = Get-Content artifacts/InventoryTools/InventoryTools.json -Raw | ConvertFrom-Json
           $baseTag = "cn-v$($manifest.AssemblyVersion)"
-          $allowedTags = @($baseTag, "$baseTag-localization")
+          $tagPattern = '^' + [regex]::Escape($baseTag) + '(-[a-z0-9-]+)?$'
           $tag = $baseTag
           if ($env:GITHUB_REF_TYPE -eq 'tag') {
-            if ($env:GITHUB_REF_NAME -cnotin $allowedTags) {
+            if ($env:GITHUB_REF_NAME -cnotmatch $tagPattern) {
               throw "The pushed tag must retain the original plugin version: $baseTag"
             }
             $tag = $env:GITHUB_REF_NAME
           }
           if ($env:INPUT_RELEASE_TAG) {
-            if ($env:INPUT_RELEASE_TAG -cnotin $allowedTags) {
+            if ($env:INPUT_RELEASE_TAG -cnotmatch $tagPattern) {
               throw "The requested tag must retain the original plugin version: $baseTag"
             }
             $tag = $env:INPUT_RELEASE_TAG
@@ -127,7 +127,7 @@ jobs:
             "CN Dalamud dependencies: $env:DALAMUD_BUILD_URL",
             '',
             '插件仓库：https://github.com/pearl-eye/InventoryTools/releases/latest/download/repo.json',
-            '原作者：Critical_Impact；国服汉化维护：pearl-eye。许可证：GPL-3.0。'
+            '原作者：Critical_Impact；国服汉化维护：pearleye。许可证：GPL-3.0。'
           ) | Set-Content artifacts/RELEASE_NOTES.md -Encoding utf8NoBOM
 
       - name: Upload build artifacts

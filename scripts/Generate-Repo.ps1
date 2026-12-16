@@ -39,8 +39,9 @@ if ($manifest.AssemblyVersion -cne $baseline.distributionVersion) {
 
 $expectedTag = "cn-v$($manifest.AssemblyVersion)"
 if (!$ReleaseTag) { $ReleaseTag = $expectedTag }
-if ($ReleaseTag -cnotin @($expectedTag, "$expectedTag-localization")) {
-    throw "ReleaseTag must use the unchanged assembly version: $expectedTag or $expectedTag-localization"
+$tagPattern = '^' + [regex]::Escape($expectedTag) + '(-[a-z0-9-]+)?$'
+if ($ReleaseTag -cnotmatch $tagPattern) {
+    throw "ReleaseTag must use the unchanged assembly version: $expectedTag (or $expectedTag-<suffix>)"
 }
 
 # A Dalamud package needs the main assembly and manifest at the archive root.
