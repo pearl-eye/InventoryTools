@@ -6,7 +6,7 @@
     </PropertyGroup>
     <Target Name="LocalizeAllaganDependencies" BeforeTargets="PackagePlugin" Condition="'$(Configuration)' == 'Release'">
         <Exec WorkingDirectory="$(MSBuildProjectDirectory)/.."
-              Command="&quot;$(AllaganDotnetCommand)&quot; run --project &quot;$(MSBuildProjectDirectory)/../tools/LocalizeDependencies/LocalizeDependencies.csproj&quot; --configuration Release --no-launch-profile -- &quot;$(TargetDir)&quot; &quot;$(MSBuildProjectDirectory)/../localization/dependencies.json&quot;" />
+              Command="&quot;$(AllaganDotnetCommand)&quot; run --project &quot;$(MSBuildProjectDirectory)/../tools/LocalizeDependencies/LocalizeDependencies.csproj&quot; --configuration Release --no-launch-profile -- &quot;$(TargetDir.TrimEnd('\'))&quot; &quot;$(MSBuildProjectDirectory)/../localization/dependencies.json&quot;" />
     </Target>
     <Target Name="PackagePlugin" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
         <DalamudPackager
