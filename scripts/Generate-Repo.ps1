@@ -32,16 +32,17 @@ if ($manifest.DalamudApiLevel -ne 15) {
 }
 
 $repositoryRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
-$baseline = Get-Content -LiteralPath (Join-Path $repositoryRoot 'localization/upstream.json') -Raw | ConvertFrom-Json
-if ($manifest.AssemblyVersion -cne $baseline.distributionVersion) {
-    throw "The CN version must equal the original distribution version $($baseline.distributionVersion); found $($manifest.AssemblyVersion)."
+[xml]$project = Get-Content -LiteralPath (Join-Path $repositoryRoot 'InventoryTools/InventoryTools.csproj') -Raw
+$projectVersion = $project.SelectSingleNode('/Project/PropertyGroup/Version').InnerText
+if ($manifest.AssemblyVersion -cne $projectVersion) {
+    throw "The manifest version must match the CN project version $projectVersion; found $($manifest.AssemblyVersion)."
 }
 
 $expectedTag = "cn-v$($manifest.AssemblyVersion)"
 if (!$ReleaseTag) { $ReleaseTag = $expectedTag }
 $tagPattern = '^' + [regex]::Escape($expectedTag) + '(-[a-z0-9-]+)?$'
 if ($ReleaseTag -cnotmatch $tagPattern) {
-    throw "ReleaseTag must use the unchanged assembly version: $expectedTag (or $expectedTag-<suffix>)"
+    throw "ReleaseTag must use the CN assembly version: $expectedTag (or $expectedTag-<suffix>)"
 }
 
 # A Dalamud package needs the main assembly and manifest at the archive root.
